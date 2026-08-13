@@ -1,11 +1,17 @@
 from django.urls import path
-from .views import ItemSyncView, PurchaseView, ReserveView, ReleaseView, CommitView, RollbackView 
+
+from inventory.interfaces.views import (
+    ItemSyncView,
+    ProcessAdjustmentView,
+    ProcessPurchaseView,
+    ProcessSaleView,
+    ProcessTransferView,
+)
 
 urlpatterns = [
-    path('internal/items/sync/', ItemSyncView.as_view(), name='item-sync'),
-    path('movements/purchase/', PurchaseView.as_view(), name='purchase-create'),
-    path('movements/reserve/', ReserveView.as_view(), name='sale-reserve'),
-    path('movements/release/', ReleaseView.as_view(), name='sale-release'),
-    path('movements/commit/', CommitView.as_view(), name='sale-commit'),
-    path('movements/rollback/', RollbackView.as_view(), name='item-rollback'),
+    path("sync-item/", ItemSyncView.as_view(), name="sync-item"),
+    path("purchases/", ProcessPurchaseView.as_view(), name="process-purchase"),
+    path("sales/", ProcessSaleView.as_view(), name="process-sale"),
+    path("adjustments/", ProcessAdjustmentView.as_view(), name="process-adjustment"),
+    path("transfers/", ProcessTransferView.as_view(), name="process-transfer"),
 ]
